@@ -1,0 +1,20 @@
+services:
+  ros_ws_docker:
+    image: lava-isaac:jazzy
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ros_ws_docker
+    network_mode: host
+    environment:
+      DISPLAY: ${DISPLAY}
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID}
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+    volumes:
+      - ${HOME}/projects/robotics/LAVA_isaac/isaac/IsaacSim-ros_workspaces/jazzy_ws:/jazzy_ws
+    working_dir: /jazzy_ws
+    gpus: all
+    stdin_open: true
+    tty: true
+    command: /bin/bash
